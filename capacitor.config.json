@@ -1,0 +1,11 @@
+{
+  "appId": "com.savingschallenge.fivelakh",
+  "appName": "5 Lakh Savings Challenge",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#D9A441"
+    }
+  }
+}
