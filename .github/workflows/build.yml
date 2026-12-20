@@ -30,6 +30,8 @@ jobs:
           node-version: '20'
       - name: Install dependencies
         run: npm install
+      - name: Build web app bundle
+        run: npm run build
       - name: Generate app and splash PNGs from approved icon
         run: node -e "const s=require('sharp'); Promise.all([s('assets/app-icon.svg').resize(1024,1024).png().toFile('assets/icon.png'),s('assets/app-icon.svg').resize(2732,2732,{fit:'contain',background:'#08172e'}).png().toFile('assets/splash.png')])"
       - name: Create Android project
