@@ -22,11 +22,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
       - name: Install dependencies
         run: npm install
-      - name: Generate launcher icon PNG
-        run: node -e "require('sharp')('assets/app-icon.svg').resize(1024,1024).png().toFile('assets/app-icon.png')"
+      - name: Generate app and splash PNGs from approved icon
+        run: node -e "const s=require('sharp'); Promise.all([s('assets/app-icon.svg').resize(1024,1024).png().toFile('assets/icon.png'),s('assets/app-icon.svg').resize(2732,2732,{fit:'contain',background:'#08172e'}).png().toFile('assets/splash.png')])"
       - name: Create Android project
         run: npx cap add android
       - name: Generate Android launcher assets
